@@ -8,7 +8,7 @@ export default defineConfig({
     include: ["tests/**/*.test.ts", "tests/**/*.test.tsx"],
     coverage: {
       provider: "v8",
-      include: ["lib/utils/**", "lib/utils.ts", "lib/utils-ol.ts"],
+      include: ["lib/utils/**", "lib/utils.ts", "lib/utils-ol.ts", "lib/ollama/client.ts"],
       reporter: ["text-summary", "lcov"],
     },
   },
