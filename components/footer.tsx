@@ -1,24 +1,14 @@
 import { Github } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { ROUTES } from "@/lib/site/routes";
 
 const links = [
-  {
-    title: "Features",
-    href: "#features",
-  },
-  {
-    title: "Solution",
-    href: "#integrations",
-  },
-  {
-    title: "Help",
-    href: "#faqs",
-  },
-  {
-    title: "About",
-    href: "#about",
-  },
+  { title: "Features", href: "/#features" },
+  ...ROUTES.filter((r) => r.inFooter).map((r) => ({ title: r.inFooter as string, href: r.path })),
+  { title: "For lawyers", href: "/for/lawyers" },
+  { title: "For clinicians", href: "/for/doctors" },
+  { title: "For small businesses", href: "/for/small-business" },
 ];
 
 export default function FooterSection() {

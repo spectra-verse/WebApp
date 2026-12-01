@@ -30,6 +30,22 @@ export default function Navigation() {
             >
               Home
             </Link>
+            {[
+              { href: "/download", label: "Download" },
+              { href: "/models", label: "Models" },
+            ].map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className={`hidden px-3 py-2 rounded-md text-sm font-medium transition-colors sm:inline-block ${
+                  isActive(l.href)
+                    ? "text-foreground bg-primary/10"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {l.label}
+              </Link>
+            ))}
             <Link
               href="/chat"
               className="bg-slate-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-700 transition-colors"

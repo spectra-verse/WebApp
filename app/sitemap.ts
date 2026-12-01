@@ -1,11 +1,10 @@
 import type { MetadataRoute } from "next";
+import { ROUTES, absoluteUrl } from "@/lib/site/routes";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: "https://spectraverseinc.com",
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-  ];
+  return ROUTES.map((r) => ({
+    url: absoluteUrl(r.path),
+    changeFrequency: r.changeFrequency,
+    priority: r.priority,
+  }));
 }
