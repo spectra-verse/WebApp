@@ -50,7 +50,7 @@ export default function Chat({
     }
   }, [modelsLoading, models, connectionError, router]);
 
-  const { messages, handleSubmit, input, handleInputChange, append, status } =
+  const { messages, handleSubmit, input, handleInputChange, append, status, stop } =
     useOllamaChat({
       body: {
         model: selectedModel,
@@ -145,6 +145,7 @@ export default function Chat({
             input={input}
             handleSubmit={handleSubmit}
             selectedModel={selectedModel}
+            onStop={stop}
           />
         </div>
 
