@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { createConversation } from "@/lib/actions/createConversation";
 import { ChatRequestOptions } from "ai";
-import { Loader, SendHorizontal, Paperclip, ImageDown } from "lucide-react";
+import { Loader, SendHorizontal, Square, Paperclip, ImageDown } from "lucide-react";
 import { useRef, useTransition } from "react";
 import { useRouter } from "next/navigation";
 
@@ -17,6 +17,8 @@ interface ChatSubmitProps {
   selectedModel?: string;
   isStreaming?: boolean;
   isNewChat?: boolean;
+  /** When provided, a Stop button replaces Send while streaming. */
+  onStop?: () => void;
   handleSubmit?: (
     e: React.FormEvent<HTMLFormElement>,
     chatRequestOptions?: ChatRequestOptions,
@@ -30,6 +32,7 @@ export default function ChatSubmit({
   isNewChat = false,
   selectedModel,
   handleSubmit,
+  onStop,
 }: ChatSubmitProps) {
   const [pending, startTransition] = useTransition();
   const formRef = useRef<HTMLFormElement>(null);
@@ -80,6 +83,17 @@ export default function ChatSubmit({
           </div>
         )}
       </div>
+      {isStreaming && onStop ? (
+        <Button
+          type="button"
+          size="icon"
+          aria-label="Stop generating"
+          onClick={onStop}
+          className="absolute top-4/5 transform -translate-y-1/2 right-4 rounded-sm"
+        >
+          <Square size={20} />
+        </Button>
+      ) : (
       <Button
         type="submit"
         size="icon"
@@ -88,6 +102,7 @@ export default function ChatSubmit({
       >
         <SendHorizontal size={24} />
       </Button>
+      )}
       <Button
         type="button"
         disabled={pending || !selectedModel || isStreaming}

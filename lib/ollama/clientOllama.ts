@@ -37,6 +37,7 @@ export async function streamOllamaChat(
   request: OllamaChatRequest,
   onChunk: (content: string, done: boolean) => void,
   conversationId?: string,
+  signal?: AbortSignal,
 ): Promise<void> {
   // Check if using local proxy mode
   const useLocalProxy = process.env.NEXT_PUBLIC_USE_LOCAL_PROXY === "true";
@@ -50,7 +51,7 @@ export async function streamOllamaChat(
   if (useLocalProxy && conversationId) {
     console.log("[streamOllamaChat] Using proxy mode");
     // Use local proxy with OpenAI-compatible SSE streaming
-    return await streamViaProxy(proxyUrl, request, onChunk, conversationId);
+    return await streamViaProxy(proxyUrl, request, onChunk, conversationId, signal);
   }
 
   console.log("[streamOllamaChat] Using direct Ollama mode");
@@ -70,6 +71,7 @@ export async function streamOllamaChat(
       ...request,
       stream: true,
     }),
+    signal,
   });
 
   if (!response.ok) {
@@ -123,6 +125,7 @@ async function streamViaProxy(
   request: OllamaChatRequest,
   onChunk: (content: string, done: boolean) => void,
   conversationId: string,
+  signal?: AbortSignal,
 ): Promise<void> {
   const url = `${proxyUrl}/api/ollama/chat`;
 
@@ -141,6 +144,7 @@ async function streamViaProxy(
       "Content-Type": "application/json",
     },
     body: JSON.stringify(requestBody),
+    signal,
   });
 
   console.log("[streamViaProxy] Response status:", response.status);

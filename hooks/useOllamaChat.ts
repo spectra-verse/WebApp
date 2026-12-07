@@ -1,4 +1,4 @@
-import { useState, useCallback, FormEvent } from "react";
+import { useState, useCallback, useRef, FormEvent } from "react";
 import { Message } from "ai";
 import { streamOllamaChat, OllamaMessage } from "@/lib/ollama/clientOllama";
 import { saveConversationMessages } from "@/lib/actions/saveConversationMessages";
@@ -22,6 +22,12 @@ export function useOllamaChat({
   const [input, setInput] = useState("");
   const [status, setStatus] = useState<"idle" | "streaming">("idle");
   const [error, setError] = useState<string | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+
+  // POC (P-002): cancel the in-flight generation; partial text is kept.
+  const stop = useCallback(() => {
+    abortRef.current?.abort();
+  }, []);
 
   const handleInputChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -43,6 +49,8 @@ export function useOllamaChat({
       if (message.role === "user") {
         setStatus("streaming");
         setError(null);
+        const controller = new AbortController();
+        abortRef.current = controller;
 
         try {
           // Create assistant message placeholder
@@ -99,9 +107,14 @@ export function useOllamaChat({
                 });
               }
             },
-            body.conversationId // Pass conversationId for proxy mode
+            body.conversationId, // Pass conversationId for proxy mode
+            controller.signal
           );
         } catch (err) {
+          if (controller.signal.aborted) {
+            // User pressed Stop: keep whatever was generated, no error message.
+            return;
+          }
           console.error("Chat error:", err);
           const errorMessage =
             err instanceof Error
@@ -119,6 +132,7 @@ export function useOllamaChat({
             },
           ]);
         } finally {
+          if (abortRef.current === controller) abortRef.current = null;
           setStatus("idle");
         }
       }
@@ -151,5 +165,6 @@ export function useOllamaChat({
     append,
     status,
     error,
+    stop,
   };
 }
