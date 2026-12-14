@@ -144,6 +144,10 @@ export default function Chat({
             isStreaming={isLoading}
             input={input}
             handleSubmit={handleSubmit}
+            sendWithAttachments={(content) => append({ content, role: "user" })}
+            clearInput={() =>
+              handleInputChange({ target: { value: "" } } as React.ChangeEvent<HTMLTextAreaElement>)
+            }
             selectedModel={selectedModel}
           />
         </div>

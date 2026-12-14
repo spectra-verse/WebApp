@@ -4,7 +4,13 @@ import { Textarea } from "@/components/ui/textarea";
 import { createConversation } from "@/lib/actions/createConversation";
 import { ChatRequestOptions } from "ai";
 import { Loader, SendHorizontal, Paperclip, ImageDown } from "lucide-react";
-import { useRef, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
+import AttachTextFiles from "./AttachTextFiles";
+import {
+  TextAttachment,
+  buildPromptWithAttachments,
+  isAttachEnabled,
+} from "@/lib/attachments/textAttachment";
 import { useRouter } from "next/navigation";
 
 interface ChatSubmitProps {
@@ -21,6 +27,9 @@ interface ChatSubmitProps {
     e: React.FormEvent<HTMLFormElement>,
     chatRequestOptions?: ChatRequestOptions,
   ) => void;
+  /** POC (NEXT_PUBLIC_POC_ATTACH): send a prompt that already includes attached file text. */
+  sendWithAttachments?: (content: string) => void;
+  clearInput?: () => void;
 }
 
 export default function ChatSubmit({
@@ -30,7 +39,12 @@ export default function ChatSubmit({
   isNewChat = false,
   selectedModel,
   handleSubmit,
+  sendWithAttachments,
+  clearInput,
 }: ChatSubmitProps) {
+  const attachEnabled = isAttachEnabled() && !isNewChat && !!sendWithAttachments;
+  const [attachments, setAttachments] = useState<TextAttachment[]>([]);
+  const [attachError, setAttachError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
   const formRef = useRef<HTMLFormElement>(null);
   const router = useRouter();
@@ -56,6 +70,10 @@ export default function ChatSubmit({
           `/conversations/${result.conversationId}?q=${result.encodedMessage}&model=${result.model}`
         );
       });
+    } else if (attachEnabled && attachments.length > 0 && sendWithAttachments) {
+      sendWithAttachments(buildPromptWithAttachments(input, attachments));
+      setAttachments([]);
+      clearInput?.();
     } else if (handleSubmit) {
       handleSubmit(e);
     }
@@ -63,6 +81,17 @@ export default function ChatSubmit({
 
   return (
     <form ref={formRef} onSubmit={onSubmit} className="mt-auto relative">
+      {attachEnabled && (
+        <>
+          <AttachTextFiles
+            attachments={attachments}
+            onChange={setAttachments}
+            onError={setAttachError}
+            disabled={pending || isStreaming}
+          />
+          {attachError && <p className="text-sm text-red-600 mb-2">{attachError}</p>}
+        </>
+      )}
       <div className="relative">
         <Textarea
           rows={6}
