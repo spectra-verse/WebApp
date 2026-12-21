@@ -2,6 +2,13 @@
 
 All notable changes to Spectraverse. Model-support updates are reviewed weekly against the [Ollama library](https://ollama.com/library).
 
+## 2026-12-21 — Model refresh
+
+### Models
+- **Updated:** Muse Glimmer → **Muse Glimmer 1.5** (Meta, 30B, 32 GB+ Macs, 1M-token context); Flint → **Flint 1.1** (Recursive, 40B MoE, 48 GB+).
+- **Added:** **Inkling 2 Mini** (Thinking Machines, 26B MoE with 5.4B active, vision + tools, 32 GB+) and **MedGemma 2 E4B** (Google's open health model, 16 GB+) for clinicians and health researchers who need patient data to stay on their own machine.
+- **Not added:** new releases that are cloud-only on Ollama (GLM-5.4, Ergo, HY4, Kimi K3.1 Pro) or too large for a MacBook (Mistral 5 Flash/Nano, Inkling 2 Small, Ripple Preview).
+
 ## 2026-11-08 — Latest models for MacBook Pro
 
 ### Models
