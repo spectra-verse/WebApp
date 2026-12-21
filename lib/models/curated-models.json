@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-08",
+  "updated": "2026-12-21",
   "source": "https://ollama.com/library",
   "selectionRules": "Local (non-cloud) Ollama models from the last ~6 months, or the provider's newest Mac-runnable release. minMemoryGB = smallest MacBook unified memory that runs it comfortably (download size + headroom within ~70% of RAM).",
   "defaultModel": "gemma4",
@@ -12,13 +12,15 @@
     {"value": "granite4.2:8b", "label": "Granite 4.2 (8B)", "provider": "IBM", "category": "General", "sizeGB": 5.3, "minMemoryGB": 16, "capabilities": ["tools", "thinking"]},
     {"value": "lfm2.5:8b", "label": "LFM2.5 (8B)", "provider": "Liquid AI", "category": "General", "sizeGB": 5.2, "minMemoryGB": 16, "capabilities": ["tools", "thinking"], "requiresOllama": "0.30.0"},
     {"value": "mimo-v2.6", "label": "MiMo V2.6 (9B)", "provider": "Xiaomi", "category": "Coding", "sizeGB": 6.6, "minMemoryGB": 16, "capabilities": ["vision", "tools", "thinking"], "requiresOllama": "0.40.15"},
+    {"value": "medgemma2", "label": "MedGemma 2 (E4B, health)", "provider": "Google", "category": "Health", "sizeGB": 6.6, "minMemoryGB": 16, "capabilities": ["vision", "tools", "thinking", "audio"]},
     {"value": "bonsai-2", "label": "Bonsai 2 (9B, ternary)", "provider": "Prism ML", "category": "Small", "sizeGB": 3.2, "minMemoryGB": 8, "capabilities": ["vision", "tools", "thinking"], "requiresOllama": "0.40.6"},
     {"value": "nemotron-3-nano:4b", "label": "Nemotron 3 Nano (4B)", "provider": "NVIDIA", "category": "Small", "sizeGB": 2.8, "minMemoryGB": 8, "capabilities": ["tools", "thinking"], "requiresOllama": "0.17.1"},
     {"value": "lfm3", "label": "LFM3 (1.7B)", "provider": "Liquid AI", "category": "Small", "sizeGB": 1.1, "minMemoryGB": 8, "capabilities": ["tools", "thinking"], "requiresOllama": "0.40.13"},
     {"value": "gpt-oss:20b", "label": "gpt-oss (20B)", "provider": "OpenAI", "category": "Reasoning", "sizeGB": 13.8, "minMemoryGB": 24, "capabilities": ["tools", "thinking"], "requiresOllama": "0.30.0"},
     {"value": "qwen3.8", "label": "Qwen 3.8 (27B)", "provider": "Alibaba", "category": "General", "sizeGB": 17.7, "minMemoryGB": 32, "capabilities": ["vision", "tools", "thinking"], "requiresOllama": "0.32.12"},
-    {"value": "muse-glimmer", "label": "Muse Glimmer (30B)", "provider": "Meta", "category": "Agents", "sizeGB": 18.2, "minMemoryGB": 32, "capabilities": ["vision", "tools", "thinking"], "requiresOllama": "0.32.8"},
+    {"value": "muse-glimmer-1.5", "label": "Muse Glimmer 1.5 (30B)", "provider": "Meta", "category": "Agents", "sizeGB": 19.2, "minMemoryGB": 32, "capabilities": ["vision", "tools", "thinking"]},
+    {"value": "inkling-2-mini", "label": "Inkling 2 Mini (26B MoE)", "provider": "Thinking Machines", "category": "General", "sizeGB": 19.0, "minMemoryGB": 32, "capabilities": ["vision", "tools", "thinking"]},
     {"value": "laguna-xs-2.1", "label": "Laguna XS 2.1", "provider": "Poolside", "category": "Coding", "sizeGB": 20.3, "minMemoryGB": 48, "capabilities": ["tools", "thinking"], "requiresOllama": "0.32.3"},
-    {"value": "flint", "label": "Flint (40B MoE)", "provider": "Recursive", "category": "Coding", "sizeGB": 22.9, "minMemoryGB": 48, "capabilities": ["tools", "thinking"], "requiresOllama": "0.40.9"}
+    {"value": "flint-1.1", "label": "Flint 1.1 (40B MoE)", "provider": "Recursive", "category": "Coding", "sizeGB": 24.2, "minMemoryGB": 48, "capabilities": ["tools", "thinking"]}
   ]
 }

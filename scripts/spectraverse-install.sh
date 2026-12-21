@@ -39,14 +39,16 @@ MODEL_MENU=(
   "granite4.2:8b|Granite 4.2 8B (IBM) — general, tools · Mac 16GB+|5.3 GB"
   "lfm2.5:8b|LFM2.5 8B (Liquid AI) — fast general · Mac 16GB+|5.2 GB"
   "mimo-v2.6|MiMo V2.6 9B (Xiaomi) — coding & agents · Mac 16GB+|6.6 GB"
+  "medgemma2|MedGemma 2 E4B (Google) — health, vision · Mac 16GB+|6.6 GB"
   "bonsai-2|Bonsai 2 9B ternary (Prism ML) — small, vision · Mac 8GB+|3.2 GB"
   "nemotron-3-nano:4b|Nemotron 3 Nano 4B (NVIDIA) — small · Mac 8GB+|2.8 GB"
   "lfm3|LFM3 1.7B (Liquid AI) — tiny · Mac 8GB+|1.1 GB"
   "gpt-oss:20b|gpt-oss 20B (OpenAI) — reasoning · Mac 24GB+|13.8 GB"
   "qwen3.8|Qwen 3.8 27B (Alibaba) — strongest all-round · Mac 32GB+|17.7 GB"
-  "muse-glimmer|Muse Glimmer 30B (Meta) — agents, vision · Mac 32GB+|18.2 GB"
+  "muse-glimmer-1.5|Muse Glimmer 1.5 30B (Meta) — agents, vision · Mac 32GB+|19.2 GB"
+  "inkling-2-mini|Inkling 2 Mini 26B MoE (Thinking Machines) — general, vision · Mac 32GB+|19.0 GB"
   "laguna-xs-2.1|Laguna XS 2.1 (Poolside) — coding · Mac 48GB+|20.3 GB"
-  "flint|Flint 40B MoE (Recursive) — coding agents · Mac 48GB+|22.9 GB"
+  "flint-1.1|Flint 1.1 40B MoE (Recursive) — coding agents · Mac 48GB+|24.2 GB"
 )
 
 # Decide which models to pull.

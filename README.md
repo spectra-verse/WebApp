@@ -182,10 +182,10 @@ Any Ollama model works. The curated list shown on the landing page, in **Setting
 | Mac memory | Models |
 |---|---|
 | 8 GB+ | Bonsai 2 (Prism ML), Nemotron 3 Nano 4B (NVIDIA), LFM3 1.7B (Liquid AI) |
-| 16 GB+ | **Gemma 4 (default, Google)**, Qwen 3.5 9B (Alibaba), Ornith 1.5 9B, Ministral 3 8B (Mistral AI), Granite 4.2 8B (IBM), LFM2.5 8B (Liquid AI), MiMo V2.6 (Xiaomi) |
+| 16 GB+ | **Gemma 4 (default, Google)**, Qwen 3.5 9B (Alibaba), Ornith 1.5 9B, Ministral 3 8B (Mistral AI), Granite 4.2 8B (IBM), LFM2.5 8B (Liquid AI), MiMo V2.6 (Xiaomi), MedGemma 2 E4B (Google, health) |
 | 24 GB+ | gpt-oss 20B (OpenAI) |
-| 32 GB+ | Qwen 3.8 27B (Alibaba), Muse Glimmer 30B (Meta) |
-| 48 GB+ | Laguna XS 2.1 (Poolside), Flint 40B MoE (Recursive) |
+| 32 GB+ | Qwen 3.8 27B (Alibaba), Muse Glimmer 1.5 30B (Meta), Inkling 2 Mini 26B MoE (Thinking Machines) |
+| 48 GB+ | Laguna XS 2.1 (Poolside), Flint 1.1 40B MoE (Recursive) |
 
 See [CHANGELOG.md](CHANGELOG.md) for updates.
 
