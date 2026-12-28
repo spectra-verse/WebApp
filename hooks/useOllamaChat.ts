@@ -3,6 +3,11 @@ import { Message } from "ai";
 import { streamOllamaChat, OllamaMessage } from "@/lib/ollama/clientOllama";
 import { saveConversationMessages } from "@/lib/actions/saveConversationMessages";
 import { generateUUID } from "@/lib/utils/uuid";
+import {
+  isSystemPromptEnabled,
+  loadSystemPrompt,
+  withSystemPrompt,
+} from "@/lib/chat/system-prompt";
 
 interface UseOllamaChatOptions {
   initialMessages?: Message[];
@@ -58,7 +63,7 @@ export function useOllamaChat({
           let fullContent = "";
 
           // Convert messages to Ollama format
-          const ollamaMessages: OllamaMessage[] = [
+          const baseMessages: OllamaMessage[] = [
             ...messages.map((m) => ({
               role: m.role as "user" | "assistant" | "system",
               content: m.content,
@@ -68,6 +73,11 @@ export function useOllamaChat({
               content: message.content,
             },
           ];
+
+          // POC (P-012): optional custom instructions, flag-gated
+          const ollamaMessages = isSystemPromptEnabled()
+            ? withSystemPrompt(baseMessages, loadSystemPrompt())
+            : baseMessages;
 
           // Stream the response
           await streamOllamaChat(

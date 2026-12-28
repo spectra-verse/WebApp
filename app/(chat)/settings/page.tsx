@@ -5,6 +5,7 @@ import { getUserSettings } from "@/lib/actions/getUserSettings";
 import SettingsLayout from "@/components/settings/SettingsLayout";
 import OllamaSettings from "@/components/settings/OllamaSettings";
 import DatabaseStatus from "@/components/settings/DatabaseStatus";
+import SystemPromptSettings from "@/components/settings/SystemPromptSettings";
 
 export default function SettingsPage() {
   const [userSettings, setUserSettings] = useState<Awaited<
@@ -44,6 +45,7 @@ export default function SettingsPage() {
     <SettingsLayout>
       <DatabaseStatus />
       <OllamaSettings initialSettings={userSettings!} />
+      <SystemPromptSettings />
     </SettingsLayout>
   );
 }
